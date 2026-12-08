@@ -1,5 +1,11 @@
 # APSP Furniture Studio
 
+## Room planner browser demo
+
+From `ui/`, run `npm ci` and `npm run build:demo`, then serve `dist-demo/` with a static web server. Use the existing room planner to position and rotate sample pieces, then save the layout in your browser.
+
+The complete shop needs a persistent H2 database and private storage on a single Java server. Use a durable volume for `data/` on a public host. [Vercel container deployments](https://vercel.com/kb/guide/does-vercel-support-docker-deployments)
+
 ## Run the shop on Windows
 
 Double-click **Run-Local.cmd** in File Explorer, or enter the following commands in Command Prompt. The launcher opens the shop in your browser and recognises an already-running instance.
