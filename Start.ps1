@@ -2,7 +2,11 @@ param([switch]$OpenBrowser)
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $studioPort = if ($env:APSP_PORT) {[int]$env:APSP_PORT} else {8174}
-$studioAddress = if ($env:APSP_HOST -and $env:APSP_HOST -notin @('0.0.0.0','::')) {$env:APSP_HOST} else {'127.0.0.1'}
+$studioAddress = switch ($env:APSP_HOST) {
+  '::' { '::1' }
+  '0.0.0.0' { '127.0.0.1' }
+  default { if ($env:APSP_HOST) { $env:APSP_HOST } else { '127.0.0.1' } }
+}
 $studioUrl = ([UriBuilder]::new('http',$studioAddress,$studioPort)).Uri.AbsoluteUri
 function Test-StudioReady([string]$address) {
   try {
