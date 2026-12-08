@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "build:demo": "node demo/build.mjs"
   },
   "dependencies": {
     "@google/model-viewer": "^4.4.0",
